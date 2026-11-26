@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import {
   ArrowRight,
@@ -135,7 +135,7 @@ function Solutions() {
   return (
     <>
       <Helmet>
-        <title>IT Solutions & Business Systems | Brian Mumo IT Solutions</title>
+        <title>IT Solutions & Business Systems | BM Integrated Technologies</title>
 
         <link
           rel="canonical"
@@ -144,7 +144,7 @@ function Solutions() {
 
         <meta
           name="description"
-          content="Explore practical IT solutions and business systems developed by Brian Mumo IT Solutions, including helpdesk platforms, ticketing systems, dashboards, system integration and custom software."
+          content="Explore practical IT solutions and business systems developed by BM Integrated Technologies, including helpdesk platforms, ticketing systems, dashboards, system integration and custom software."
         />
 
         <meta
@@ -154,7 +154,7 @@ function Solutions() {
 
         <meta
           property="og:title"
-          content="IT Solutions & Business Systems | Brian Mumo IT Solutions"
+          content="IT Solutions & Business Systems | BM Integrated Technologies"
         />
 
         <meta
@@ -310,22 +310,22 @@ function Solutions() {
                     <div className="mock-stats">
                       <div className="mock-stat">
                         <span>Total Tickets</span>
-                        <strong>—</strong>
+                        <strong>â€”</strong>
                       </div>
 
                       <div className="mock-stat">
                         <span>Open</span>
-                        <strong>—</strong>
+                        <strong>â€”</strong>
                       </div>
 
                       <div className="mock-stat">
                         <span>In Progress</span>
-                        <strong>—</strong>
+                        <strong>â€”</strong>
                       </div>
 
                       <div className="mock-stat">
                         <span>Resolved</span>
-                        <strong>—</strong>
+                        <strong>â€”</strong>
                       </div>
                     </div>
 
@@ -373,7 +373,7 @@ function Solutions() {
               </div>
 
               <p className="solution-preview-note">
-                Representative interface preview — data shown is for
+                Representative interface preview â€” data shown is for
                 demonstration purposes.
               </p>
             </motion.div>

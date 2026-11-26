@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Home, SearchX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -7,11 +7,11 @@ function NotFound() {
   return (
     <>
       <Helmet>
-        <title>Page Not Found | Brian Mumo IT Solutions</title>
+        <title>Page Not Found | BM Integrated Technologies</title>
 
         <meta
           name="description"
-          content="The page you're looking for could not be found. Return to Brian Mumo IT Solutions or request an IT service."
+          content="The page you're looking for could not be found. Return to BM Integrated Technologies or request an IT service."
         />
 
         <meta
@@ -80,7 +80,7 @@ function NotFound() {
               />
 
               <span>
-                Return to Brian Mumo IT Solutions
+                Return to BM Integrated Technologies
               </span>
             </Link>
           </motion.div>

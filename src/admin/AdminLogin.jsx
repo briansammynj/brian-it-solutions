@@ -56,8 +56,8 @@ export default function AdminLogin() {
             <LockKeyhole size={28} />
           </div>
 
-          <h1>Brian Mumo</h1>
-          <span>IT SOLUTIONS</span>
+          <h1>BM Integrated</h1>
+          <span>TECHNOLOGIES</span>
         </div>
 
         <div className="admin-login-heading">
@@ -139,7 +139,7 @@ export default function AdminLogin() {
       </div>
 
       <p className="admin-copyright">
-        &copy; {new Date().getFullYear()} Brian Mumo IT Solutions.
+        &copy; {new Date().getFullYear()} BM Integrated Technologies.
         All rights reserved.
       </p>
     </div>

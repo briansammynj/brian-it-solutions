@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import {
   ArrowRight,
@@ -74,7 +74,7 @@ function About() {
     <>
       <Helmet>
         <title>
-          About Brian Mumo | IT Solutions & Systems Support
+          About BM Integrated Technologies | Founder Brian Mumo
         </title>
 
         <link
@@ -84,7 +84,7 @@ function About() {
 
         <meta
           name="description"
-          content="Learn about Brian Mumo and his practical, business-focused approach to IT solutions, systems support, POS, networking, helpdesk platforms and custom software."
+          content="Learn about BM Integrated Technologies, founded by Brian Mumo, providing practical IT support, POS systems, networking, helpdesk platforms and custom technology solutions."
         />
 
         <meta
@@ -94,12 +94,12 @@ function About() {
 
         <meta
           property="og:title"
-          content="About Brian Mumo | IT Solutions & Systems Support"
+          content="About BM Integrated Technologies | Founder Brian Mumo"
         />
 
         <meta
           property="og:description"
-          content="Meet Brian Mumo and learn about his practical approach to IT support, business systems, POS, networking, helpdesk platforms and custom technology solutions."
+          content="Discover BM Integrated Technologies and its approach to IT support, POS systems, networking, business systems and custom technology solutions."
         />
 
         <meta property="og:type" content="profile" />

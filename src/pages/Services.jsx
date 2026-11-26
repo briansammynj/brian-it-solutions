@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import {
   ArrowRight,
@@ -151,7 +151,7 @@ function Services() {
   return (
     <>
       <Helmet>
-        <title>IT Services | Brian Mumo IT Solutions</title>
+        <title>IT Services | BM Integrated Technologies</title>
 
         <link
           rel="canonical"
@@ -160,7 +160,7 @@ function Services() {
 
         <meta
           name="description"
-          content="Professional IT services by Brian Mumo IT Solutions, including IT support, POS systems, networking, inventory systems, IT helpdesk solutions, system integration, custom software and IT maintenance."
+          content="Professional IT services by BM Integrated Technologies, including IT support, POS systems, networking, inventory systems, IT helpdesk solutions, system integration, custom software and IT maintenance."
         />
 
         <meta
@@ -170,7 +170,7 @@ function Services() {
 
         <meta
           property="og:title"
-          content="IT Services | Brian Mumo IT Solutions"
+          content="IT Services | BM Integrated Technologies"
         />
 
         <meta

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
   Mail,
@@ -160,12 +160,12 @@ function Footer() {
         <div className="footer-bottom">
 
           <p>
-            © {currentYear} Brian Mumo IT Solutions.
+            © {currentYear} BM Integrated Technologies.
             All rights reserved.
           </p>
 
           <p>
-            IT Solutions • Systems • Support
+            Technology. Integration. Innovation.
           </p>
 
         </div>

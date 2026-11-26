@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import {
@@ -134,7 +134,7 @@ const [submitError, setSubmitError] = useState("");
 
         <meta
           name="keywords"
-          content="contact IT support Kenya, Brian Mumo IT Solutions, POS support Kenya, networking services Kenya, IT helpdesk, business systems, custom software"
+          content="contact IT support Kenya, BM Integrated Technologies, POS support Kenya, networking services Kenya, IT helpdesk, business systems, custom software"
         />
 
         <meta

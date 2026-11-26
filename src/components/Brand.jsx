@@ -5,18 +5,16 @@ function Brand({ footer = false }) {
     <Link
       to="/"
       className={`brand ${footer ? "brand-footer" : ""}`}
-      aria-label="Brian Mumo IT Solutions - Home"
+      aria-label="BM Integrated Technologies - Home"
     >
       <div className="brand-mark" aria-hidden="true">
         <span>BM</span>
       </div>
 
       <div className="brand-text">
-        <strong>Brian Mumo IT Solutions</strong>
+        <strong>BM Integrated Technologies</strong>
 
-        <span>
-          IT Solutions • Systems • Support
-        </span>
+        <span>Technology. Integration. Innovation.</span>
       </div>
     </Link>
   );

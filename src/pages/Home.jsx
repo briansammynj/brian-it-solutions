@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import HeroVisual from "../components/HeroVisual";
 import Reveal from "../components/Reveal";
@@ -100,7 +100,7 @@ function Home() {
     <>
       <Helmet>
         <title>
-          Brian Mumo IT Solutions | IT Support, POS & Business Systems
+          BM Integrated Technologies | IT Support, POS & Business Systems
         </title>
 
         <link
@@ -110,22 +110,22 @@ function Home() {
 
         <meta
           name="description"
-          content="Brian Mumo IT Solutions provides practical IT support, POS systems, networking, business systems, IT helpdesk platforms, system integration and custom software for businesses."
+          content="BM Integrated Technologies provides practical IT support, POS systems, networking, business systems, IT helpdesk platforms, system integration and custom software for businesses."
         />
 
         <meta
           name="keywords"
-          content="IT support Kenya, IT solutions Kenya, POS systems Kenya, POS support Kenya, networking Kenya, IT helpdesk, business systems, system integration, custom software, Brian Mumo IT Solutions"
+          content="IT support Kenya, IT solutions Kenya, POS systems Kenya, POS support Kenya, networking Kenya, IT helpdesk, business systems, system integration, custom software, BM Integrated Technologies"
         />
 
         <meta
           property="og:title"
-          content="Brian Mumo IT Solutions | IT Support, POS & Business Systems"
+          content="BM Integrated Technologies | IT Support, POS & Business Systems"
         />
 
         <meta
           property="og:description"
-          content="Practical technology solutions for businesses — from IT support and POS systems to networking, business systems, helpdesk platforms and custom software."
+          content="Practical technology solutions for businesses â€” from IT support and POS systems to networking, business systems, helpdesk platforms and custom software."
         />
 
         <meta
@@ -173,7 +173,7 @@ function Home() {
                   delay: 0.1,
                 }}
               >
-                IT SOLUTIONS • SYSTEMS • SUPPORT
+                IT SOLUTIONS â€¢ SYSTEMS â€¢ SUPPORT
               </motion.span>
 
               <motion.h1
@@ -212,7 +212,7 @@ function Home() {
                 }}
               >
                 I help businesses implement, support and improve
-                the technology they depend on — from POS and
+                the technology they depend on â€” from POS and
                 inventory systems to networking, IT helpdesk
                 platforms, integrations and custom software.
               </motion.p>
@@ -616,7 +616,7 @@ function Home() {
                 <p>
                   The Jaza IT Helpdesk & Ticketing System demonstrates
                   how technology can turn scattered IT requests into a
-                  structured support workflow — from issue reporting
+                  structured support workflow â€” from issue reporting
                   through assignment, tracking and resolution.
                 </p>
 
@@ -846,7 +846,7 @@ function Home() {
                     delay: 0.55,
                   }}
                 >
-                  Representative interface preview — data shown is
+                  Representative interface preview â€” data shown is
                   for demonstration purposes.
                 </motion.p>
 

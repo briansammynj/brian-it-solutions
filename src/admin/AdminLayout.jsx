@@ -124,8 +124,8 @@ export default function AdminLayout() {
           </div>
 
           <div>
-            <h2>Brian Mumo</h2>
-            <span>IT SOLUTIONS</span>
+            <h2>BM Integrated</h2>
+            <span>TECHNOLOGIES</span>
           </div>
 
           <button
@@ -241,7 +241,7 @@ export default function AdminLayout() {
         </div>
 
         <footer className="admin-footer">
-          © {new Date().getFullYear()} Brian Mumo IT Solutions
+          © {new Date().getFullYear()} BM Integrated Technologies
           <span>Management Portal</span>
         </footer>
 
