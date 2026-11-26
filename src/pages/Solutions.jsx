@@ -5,7 +5,9 @@ import {
   BarChart3,
   CheckCircle2,
   ClipboardList,
+  Code2,
   Database,
+  Server,
   GitBranch,
   Headphones,
   LayoutDashboard,
@@ -111,11 +113,29 @@ const projectScope = [
   },
 ];
 
+const futureSolutions = [
+  {
+    icon: Database,
+    title: "Inventory Management",
+    text: "Systems for tracking stock, movement, availability and operational information.",
+  },
+  {
+    icon: BarChart3,
+    title: "Business Dashboards",
+    text: "Centralized dashboards that turn operational data into useful business visibility.",
+  },
+  {
+    icon: Headphones,
+    title: "Support Platforms",
+    text: "Internal systems that organize requests, workflows, users and service operations.",
+  },
+];
+
 function Solutions() {
   return (
     <>
       <Helmet>
-        <title>IT Solutions & Systems | Brian Mumo</title>
+        <title>IT Solutions & Business Systems | Brian Mumo IT Solutions</title>
 
         <link
           rel="canonical"
@@ -124,27 +144,29 @@ function Solutions() {
 
         <meta
           name="description"
-          content="Explore practical IT solutions and business systems developed by Brian Mumo, including the Jaza IT Helpdesk & Ticketing System, business dashboards, support platforms, system integration and custom software."
+          content="Explore practical IT solutions and business systems developed by Brian Mumo IT Solutions, including helpdesk platforms, ticketing systems, dashboards, system integration and custom software."
         />
 
         <meta
           name="keywords"
-          content="IT solutions Kenya, IT systems Kenya, IT helpdesk system, ticketing system, business systems, system integration Kenya, custom software Kenya, Jaza IT Helpdesk"
+          content="IT solutions Kenya, IT systems Kenya, IT helpdesk system, ticketing system, business systems, system integration Kenya, custom software Kenya, business dashboards, Jaza IT Helpdesk"
         />
 
         <meta
           property="og:title"
-          content="IT Solutions & Systems | Brian Mumo"
+          content="IT Solutions & Business Systems | Brian Mumo IT Solutions"
         />
 
         <meta
           property="og:description"
-          content="Explore practical business technology solutions including IT helpdesk systems, ticketing platforms, dashboards, system integration and custom software."
+          content="Practical business technology solutions including IT helpdesk systems, ticketing platforms, dashboards, system integration and custom software."
         />
 
+        <meta property="og:type" content="website" />
+
         <meta
-          property="og:type"
-          content="website"
+          property="og:url"
+          content="https://brian-it-solutions.vercel.app/solutions"
         />
       </Helmet>
 
@@ -156,13 +178,14 @@ function Solutions() {
         <div className="container">
           <motion.div
             className="page-hero-content"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{
+              duration: 0.7,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
-            <span className="eyebrow">
-              SOLUTIONS
-            </span>
+            <span className="eyebrow">SOLUTIONS</span>
 
             <h1>
               Technology solutions built around real business problems.
@@ -173,6 +196,17 @@ function Solutions() {
               visibility, streamline operations and help businesses
               manage technology more effectively.
             </p>
+
+            <div className="page-hero-actions">
+              <Link to="/contact" className="btn btn-primary">
+                Discuss Your Project
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+
+              <Link to="/services" className="btn btn-secondary">
+                Explore Services
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -183,23 +217,20 @@ function Solutions() {
 
       <section className="featured-solution">
         <div className="container">
-
           <div className="featured-solution-grid">
-
             <motion.div
               className="featured-solution-content"
-              initial={{ opacity: 0, x: -25 }}
+              initial={{ opacity: 0, x: -28 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{
+                duration: 0.7,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-              <span className="eyebrow">
-                FEATURED PROJECT
-              </span>
+              <span className="eyebrow">FEATURED PROJECT</span>
 
-              <h2>
-                Jaza IT Helpdesk & Ticketing System
-              </h2>
+              <h2>Jaza IT Helpdesk & Ticketing System</h2>
 
               <p className="solution-lead">
                 A centralized IT support platform designed for a
@@ -214,13 +245,15 @@ function Solutions() {
                 <span>MySQL</span>
               </div>
 
-              <Link
-                to="/contact"
-                className="btn btn-primary"
-              >
-                Discuss a Similar System
-                <ArrowRight size={17} />
-              </Link>
+              <div className="solution-actions">
+                <Link
+                  to="/contact"
+                  className="btn btn-primary"
+                >
+                  Discuss a Similar System
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+              </div>
             </motion.div>
 
             {/* =================================================
@@ -229,13 +262,16 @@ function Solutions() {
 
             <motion.div
               className="solution-dashboard"
-              initial={{ opacity: 0, x: 25 }}
+              initial={{ opacity: 0, x: 28 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{
+                duration: 0.7,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               <div className="mock-browser">
-
                 <div className="mock-browser-bar">
                   <span></span>
                   <span></span>
@@ -247,48 +283,31 @@ function Solutions() {
                 </div>
 
                 <div className="mock-dashboard">
-
                   <div className="mock-sidebar">
-
-                    <div className="mock-logo">
-                      JAZA
-                    </div>
+                    <div className="mock-logo">JAZA</div>
 
                     <div className="mock-nav active">
                       Dashboard
                     </div>
 
-                    <div className="mock-nav">
-                      Tickets
-                    </div>
+                    <div className="mock-nav">Tickets</div>
 
-                    <div className="mock-nav">
-                      Users
-                    </div>
+                    <div className="mock-nav">Users</div>
 
-                    <div className="mock-nav">
-                      Branches
-                    </div>
-
+                    <div className="mock-nav">Branches</div>
                   </div>
 
                   <div className="mock-main">
-
                     <div className="mock-heading">
-
                       <div>
                         <strong>IT Dashboard</strong>
                         <small>Support overview</small>
                       </div>
 
-                      <div className="mock-user">
-                        Admin
-                      </div>
-
+                      <div className="mock-user">Admin</div>
                     </div>
 
                     <div className="mock-stats">
-
                       <div className="mock-stat">
                         <span>Total Tickets</span>
                         <strong>—</strong>
@@ -308,11 +327,9 @@ function Solutions() {
                         <span>Resolved</span>
                         <strong>—</strong>
                       </div>
-
                     </div>
 
                     <div className="mock-table">
-
                       <div className="mock-table-header">
                         <span>Ticket</span>
                         <span>Priority</span>
@@ -334,9 +351,7 @@ function Solutions() {
                       <div className="mock-table-row">
                         <span>Network issue</span>
 
-                        <span>
-                          Medium
-                        </span>
+                        <span>Medium</span>
 
                         <span className="mock-resolved">
                           Resolved
@@ -346,30 +361,22 @@ function Solutions() {
                       <div className="mock-table-row">
                         <span>Printer issue</span>
 
-                        <span>
-                          Critical
-                        </span>
+                        <span>Critical</span>
 
                         <span className="mock-open">
                           Open
                         </span>
                       </div>
-
                     </div>
-
                   </div>
-
                 </div>
-
               </div>
 
               <p className="solution-preview-note">
                 Representative interface preview — data shown is for
                 demonstration purposes.
               </p>
-
             </motion.div>
-
           </div>
         </div>
       </section>
@@ -380,12 +387,17 @@ function Solutions() {
 
       <section className="project-scope-section">
         <div className="container">
-
-          <div className="section-heading">
-
-            <span className="eyebrow">
-              PROJECT SCOPE
-            </span>
+          <motion.div
+            className="section-heading"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{
+              duration: 0.6,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <span className="eyebrow">PROJECT SCOPE</span>
 
             <h2>
               A complete support workflow, not just a ticket form.
@@ -395,11 +407,9 @@ function Solutions() {
               The system was designed around the operational
               requirements of a multi-branch IT support environment.
             </p>
-
-          </div>
+          </motion.div>
 
           <div className="project-scope-grid">
-
             {projectScope.map((item, index) => {
               const Icon = item.icon;
 
@@ -409,7 +419,7 @@ function Solutions() {
                   key={item.title}
                   initial={{
                     opacity: 0,
-                    y: 20,
+                    y: 24,
                   }}
                   whileInView={{
                     opacity: 1,
@@ -417,31 +427,25 @@ function Solutions() {
                   }}
                   viewport={{
                     once: true,
+                    margin: "-60px",
                   }}
                   transition={{
-                    duration: 0.45,
-                    delay: index * 0.06,
+                    duration: 0.55,
+                    delay: index * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-
                   <div className="project-scope-icon">
-                    <Icon size={21} />
+                    <Icon size={21} aria-hidden="true" />
                   </div>
 
-                  <h3>
-                    {item.title}
-                  </h3>
+                  <h3>{item.title}</h3>
 
-                  <p>
-                    {item.text}
-                  </p>
-
+                  <p>{item.text}</p>
                 </motion.div>
               );
             })}
-
           </div>
-
         </div>
       </section>
 
@@ -451,20 +455,18 @@ function Solutions() {
 
       <section className="solution-story">
         <div className="container">
-
           <div className="story-grid">
-
             <motion.div
               className="story-card"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              viewport={{ once: true, margin: "-70px" }}
+              transition={{
+                duration: 0.6,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-
-              <span className="eyebrow">
-                THE CHALLENGE
-              </span>
+              <span className="eyebrow">THE CHALLENGE</span>
 
               <h2>
                 IT issues need visibility and accountability.
@@ -481,20 +483,20 @@ function Solutions() {
                 who is handling it, its priority and whether the
                 issue has actually been resolved.
               </p>
-
             </motion.div>
 
             <motion.div
               className="story-card story-card-highlight"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+              viewport={{ once: true, margin: "-70px" }}
+              transition={{
+                duration: 0.6,
+                delay: 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-
-              <span className="eyebrow">
-                THE SOLUTION
-              </span>
+              <span className="eyebrow">THE SOLUTION</span>
 
               <h2>
                 A centralized IT support workflow.
@@ -511,11 +513,8 @@ function Solutions() {
                 IT officers and administrators interact with the
                 system according to their responsibilities.
               </p>
-
             </motion.div>
-
           </div>
-
         </div>
       </section>
 
@@ -525,26 +524,27 @@ function Solutions() {
 
       <section className="solution-features">
         <div className="container">
+          <motion.div
+            className="section-heading"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{
+              duration: 0.6,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <span className="eyebrow">SYSTEM FEATURES</span>
 
-          <div className="section-heading">
-
-            <span className="eyebrow">
-              SYSTEM FEATURES
-            </span>
-
-            <h2>
-              Built around the IT support workflow.
-            </h2>
+            <h2>Built around the IT support workflow.</h2>
 
             <p>
               The system focuses on the processes an IT team needs
               to manage support requests effectively.
             </p>
-
-          </div>
+          </motion.div>
 
           <div className="solution-feature-grid">
-
             {features.map((feature, index) => {
               const Icon = feature.icon;
 
@@ -554,7 +554,7 @@ function Solutions() {
                   key={feature.title}
                   initial={{
                     opacity: 0,
-                    y: 20,
+                    y: 24,
                   }}
                   whileInView={{
                     opacity: 1,
@@ -562,31 +562,25 @@ function Solutions() {
                   }}
                   viewport={{
                     once: true,
+                    margin: "-60px",
                   }}
                   transition={{
-                    duration: 0.45,
-                    delay: index * 0.06,
+                    duration: 0.55,
+                    delay: (index % 3) * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-
                   <div className="solution-feature-icon">
-                    <Icon size={21} />
+                    <Icon size={21} aria-hidden="true" />
                   </div>
 
-                  <h3>
-                    {feature.title}
-                  </h3>
+                  <h3>{feature.title}</h3>
 
-                  <p>
-                    {feature.description}
-                  </p>
-
+                  <p>{feature.description}</p>
                 </motion.div>
               );
             })}
-
           </div>
-
         </div>
       </section>
 
@@ -596,64 +590,63 @@ function Solutions() {
 
       <section className="technology-section">
         <div className="container">
-
           <div className="technology-grid">
-
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              viewport={{ once: true, margin: "-70px" }}
+              transition={{
+                duration: 0.6,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
+              <span className="eyebrow">TECHNOLOGY</span>
 
-              <span className="eyebrow">
-                TECHNOLOGY
-              </span>
-
-              <h2>
-                A modern web application stack.
-              </h2>
+              <h2>A modern web application stack.</h2>
 
               <p>
                 The platform was developed using technologies
                 suited to building a responsive, database-driven
                 business application.
               </p>
-
             </motion.div>
 
             <motion.div
               className="technology-stack"
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              viewport={{ once: true, margin: "-70px" }}
+              transition={{
+                duration: 0.6,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-
               <div className="technology-item">
+                <Code2 size={20} aria-hidden="true" />
                 <strong>React</strong>
                 <span>Frontend interface</span>
               </div>
 
               <div className="technology-item">
+                <Server size={20} aria-hidden="true" />
                 <strong>Node.js</strong>
                 <span>Backend runtime</span>
               </div>
 
               <div className="technology-item">
+                <Network size={20} aria-hidden="true" />
                 <strong>Express</strong>
                 <span>REST API</span>
               </div>
 
               <div className="technology-item">
+                <Database size={20} aria-hidden="true" />
                 <strong>MySQL</strong>
                 <span>Relational database</span>
               </div>
-
             </motion.div>
-
           </div>
-
         </div>
       </section>
 
@@ -663,21 +656,22 @@ function Solutions() {
 
       <section className="capabilities-section">
         <div className="container">
+          <motion.div
+            className="section-heading"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{
+              duration: 0.6,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <span className="eyebrow">CAPABILITIES</span>
 
-          <div className="section-heading">
-
-            <span className="eyebrow">
-              CAPABILITIES
-            </span>
-
-            <h2>
-              What the system makes possible.
-            </h2>
-
-          </div>
+            <h2>What the system makes possible.</h2>
+          </motion.div>
 
           <div className="capabilities-grid">
-
             {capabilities.map((item, index) => {
               const Icon = item.icon;
 
@@ -687,7 +681,7 @@ function Solutions() {
                   key={item.title}
                   initial={{
                     opacity: 0,
-                    y: 20,
+                    y: 24,
                   }}
                   whileInView={{
                     opacity: 1,
@@ -695,33 +689,25 @@ function Solutions() {
                   }}
                   viewport={{
                     once: true,
+                    margin: "-60px",
                   }}
                   transition={{
-                    duration: 0.45,
-                    delay: index * 0.06,
+                    duration: 0.55,
+                    delay: (index % 3) * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-
-                  <Icon size={20} />
+                  <Icon size={20} aria-hidden="true" />
 
                   <div>
+                    <h3>{item.title}</h3>
 
-                    <h3>
-                      {item.title}
-                    </h3>
-
-                    <p>
-                      {item.text}
-                    </p>
-
+                    <p>{item.text}</p>
                   </div>
-
                 </motion.div>
               );
             })}
-
           </div>
-
         </div>
       </section>
 
@@ -731,12 +717,11 @@ function Solutions() {
 
       <section className="project-highlight">
         <div className="container">
-
           <motion.div
             className="project-highlight-inner"
             initial={{
               opacity: 0,
-              y: 20,
+              y: 24,
             }}
             whileInView={{
               opacity: 1,
@@ -744,14 +729,14 @@ function Solutions() {
             }}
             viewport={{
               once: true,
+              margin: "-70px",
             }}
             transition={{
-              duration: 0.6,
+              duration: 0.65,
+              ease: [0.22, 1, 0.36, 1],
             }}
           >
-
             <div>
-
               <span className="eyebrow">
                 FROM IDEA TO IMPLEMENTATION
               </span>
@@ -766,7 +751,6 @@ function Solutions() {
                 inventory systems, workflow platforms and other
                 business applications.
               </p>
-
             </div>
 
             <Link
@@ -774,11 +758,9 @@ function Solutions() {
               className="btn btn-primary"
             >
               Discuss Your Project
-              <ArrowRight size={17} />
+              <ArrowRight size={17} aria-hidden="true" />
             </Link>
-
           </motion.div>
-
         </div>
       </section>
 
@@ -788,12 +770,17 @@ function Solutions() {
 
       <section className="future-solutions">
         <div className="container">
-
-          <div className="section-heading">
-
-            <span className="eyebrow">
-              OTHER SOLUTIONS
-            </span>
+          <motion.div
+            className="section-heading"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{
+              duration: 0.6,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <span className="eyebrow">OTHER SOLUTIONS</span>
 
             <h2>
               Technology can support more than IT tickets.
@@ -804,52 +791,43 @@ function Solutions() {
               processes and information your organization needs
               to manage.
             </p>
-
-          </div>
+          </motion.div>
 
           <div className="future-solution-grid">
+            {futureSolutions.map((solution, index) => {
+              const Icon = solution.icon;
 
-            <div className="future-solution-card">
-              <Database size={22} />
+              return (
+                <motion.div
+                  className="future-solution-card"
+                  key={solution.title}
+                  initial={{
+                    opacity: 0,
+                    y: 24,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  viewport={{
+                    once: true,
+                    margin: "-60px",
+                  }}
+                  transition={{
+                    duration: 0.55,
+                    delay: index * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <Icon size={22} aria-hidden="true" />
 
-              <h3>
-                Inventory Management
-              </h3>
+                  <h3>{solution.title}</h3>
 
-              <p>
-                Systems for tracking stock, movement, availability
-                and operational information.
-              </p>
-            </div>
-
-            <div className="future-solution-card">
-              <BarChart3 size={22} />
-
-              <h3>
-                Business Dashboards
-              </h3>
-
-              <p>
-                Centralized dashboards that turn operational data
-                into useful business visibility.
-              </p>
-            </div>
-
-            <div className="future-solution-card">
-              <Headphones size={22} />
-
-              <h3>
-                Support Platforms
-              </h3>
-
-              <p>
-                Internal systems that organize requests, workflows,
-                users and service operations.
-              </p>
-            </div>
-
+                  <p>{solution.text}</p>
+                </motion.div>
+              );
+            })}
           </div>
-
         </div>
       </section>
 
@@ -859,10 +837,26 @@ function Solutions() {
 
       <section className="solution-cta">
         <div className="container">
-
-          <div className="cta-box">
-
-            <CheckCircle2 size={28} />
+          <motion.div
+            className="cta-box"
+            initial={{
+              opacity: 0,
+              y: 24,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+              margin: "-80px",
+            }}
+            transition={{
+              duration: 0.65,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <CheckCircle2 size={28} aria-hidden="true" />
 
             <h2>
               Have a business process that could work better?
@@ -879,11 +873,9 @@ function Solutions() {
               className="btn btn-primary"
             >
               Start a Conversation
-              <ArrowRight size={17} />
+              <ArrowRight size={17} aria-hidden="true" />
             </Link>
-
-          </div>
-
+          </motion.div>
         </div>
       </section>
     </>

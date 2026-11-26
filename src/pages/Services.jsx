@@ -9,6 +9,7 @@ import {
   Server,
   Settings,
   Wrench,
+  Code2,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -93,7 +94,7 @@ const services = [
   },
   {
     number: "07",
-    icon: Server,
+    icon: Code2,
     title: "Custom Software",
     description:
       "Purpose-built applications and internal tools designed around specific business processes and operational requirements.",
@@ -149,52 +150,58 @@ const process = [
 function Services() {
   return (
     <>
-        <Helmet>
-  <title>IT Services | Brian Mumo</title>
-    <link
-    rel="canonical"
-    href="https://brian-it-solutions.vercel.app/services"
-    />
-  <meta
-    name="description"
-    content="Professional IT services by Brian Mumo, including IT support, POS systems, networking, inventory systems, IT helpdesk solutions, system integration, custom software and IT maintenance."
-  />
+      <Helmet>
+        <title>IT Services | Brian Mumo IT Solutions</title>
 
-  <meta
-    name="keywords"
-    content="IT services Kenya, IT support Kenya, POS systems Kenya, networking services Kenya, IT helpdesk, inventory systems, system integration, custom software"
-  />
+        <link
+          rel="canonical"
+          href="https://brian-it-solutions.vercel.app/services"
+        />
 
-  <meta
-    property="og:title"
-    content="IT Services | Brian Mumo"
-  />
+        <meta
+          name="description"
+          content="Professional IT services by Brian Mumo IT Solutions, including IT support, POS systems, networking, inventory systems, IT helpdesk solutions, system integration, custom software and IT maintenance."
+        />
 
-  <meta
-    property="og:description"
-    content="IT support, POS systems, networking, business systems, helpdesk platforms, system integration and custom software."
-  />
+        <meta
+          name="keywords"
+          content="IT services Kenya, IT support Kenya, POS systems Kenya, networking services Kenya, IT helpdesk, inventory systems, system integration, custom software"
+        />
 
-  <meta
-    property="og:type"
-    content="website"
-  />
-</Helmet>
+        <meta
+          property="og:title"
+          content="IT Services | Brian Mumo IT Solutions"
+        />
+
+        <meta
+          property="og:description"
+          content="Practical IT support, POS systems, networking, business systems, helpdesk platforms, system integration and custom software for businesses."
+        />
+
+        <meta property="og:type" content="website" />
+
+        <meta
+          property="og:url"
+          content="https://brian-it-solutions.vercel.app/services"
+        />
+      </Helmet>
+
       {/* =====================================================
           PAGE HERO
       ===================================================== */}
 
-      <section className="page-hero">
+      <section className="page-hero services-page-hero">
         <div className="container">
           <motion.div
             className="page-hero-content"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{
+              duration: 0.7,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
-            <span className="eyebrow">
-              SERVICES
-            </span>
+            <span className="eyebrow">SERVICES</span>
 
             <h1>
               IT solutions designed around how your business operates.
@@ -206,10 +213,20 @@ function Services() {
               solutions that help businesses operate more reliably
               and efficiently.
             </p>
+
+            <div className="page-hero-actions">
+              <Link to="/contact" className="btn btn-primary">
+                Discuss Your IT Needs
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+
+              <Link to="/solutions" className="btn btn-secondary">
+                View Solutions
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>
-
 
       {/* =====================================================
           SERVICES
@@ -217,15 +234,19 @@ function Services() {
 
       <section className="services-page">
         <div className="container">
+          <motion.div
+            className="section-heading"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{
+              duration: 0.6,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <span className="eyebrow">WHAT I CAN HELP WITH</span>
 
-          <div className="section-heading">
-            <span className="eyebrow">
-              WHAT I CAN HELP WITH
-            </span>
-
-            <h2>
-              Technology services for real business needs.
-            </h2>
+            <h2>Technology services for real business needs.</h2>
 
             <p>
               Whether you need to troubleshoot an existing system,
@@ -233,11 +254,9 @@ function Services() {
               the focus is on practical solutions that support
               your day-to-day operations.
             </p>
-          </div>
-
+          </motion.div>
 
           <div className="service-detail-grid">
-
             {services.map((service, index) => {
               const Icon = service.icon;
 
@@ -247,7 +266,7 @@ function Services() {
                   className="service-detail-card"
                   initial={{
                     opacity: 0,
-                    y: 20,
+                    y: 28,
                   }}
                   whileInView={{
                     opacity: 1,
@@ -255,47 +274,45 @@ function Services() {
                   }}
                   viewport={{
                     once: true,
-                    margin: "-60px",
+                    margin: "-70px",
                   }}
                   transition={{
-                    duration: 0.45,
-                    delay: index * 0.05,
+                    duration: 0.55,
+                    delay: (index % 4) * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                 >
+                  <div className="service-card-top">
+                    <div className="service-detail-icon">
+                      <Icon size={22} aria-hidden="true" />
+                    </div>
 
-                  <span className="service-number">
-                    {service.number}
-                  </span>
-
-                  <div className="service-detail-icon">
-                    <Icon size={22} />
+                    <span className="service-number">
+                      {service.number}
+                    </span>
                   </div>
 
-                  <h2>
-                    {service.title}
-                  </h2>
+                  <h2>{service.title}</h2>
 
-                  <p>
-                    {service.description}
-                  </p>
+                  <p>{service.description}</p>
 
                   <ul className="feature-list">
                     {service.points.map((point) => (
                       <li key={point}>
-                        <CheckCircle2 size={16} />
+                        <CheckCircle2
+                          size={16}
+                          aria-hidden="true"
+                        />
                         <span>{point}</span>
                       </li>
                     ))}
                   </ul>
-
                 </motion.div>
               );
             })}
-
           </div>
         </div>
       </section>
-
 
       {/* =====================================================
           HOW I WORK
@@ -303,15 +320,19 @@ function Services() {
 
       <section className="process-section">
         <div className="container">
+          <motion.div
+            className="section-heading"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{
+              duration: 0.6,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <span className="eyebrow">HOW I WORK</span>
 
-          <div className="section-heading">
-            <span className="eyebrow">
-              HOW I WORK
-            </span>
-
-            <h2>
-              From the problem to a working solution.
-            </h2>
+            <h2>From the problem to a working solution.</h2>
 
             <p>
               Good IT solutions start with understanding the
@@ -319,18 +340,16 @@ function Services() {
               that is useful, maintainable and aligned with how
               the business operates.
             </p>
-          </div>
-
+          </motion.div>
 
           <div className="process-grid">
-
             {process.map((item, index) => (
               <motion.div
                 key={item.number}
                 className="process-card"
                 initial={{
                   opacity: 0,
-                  y: 20,
+                  y: 24,
                 }}
                 whileInView={{
                   opacity: 1,
@@ -338,32 +357,26 @@ function Services() {
                 }}
                 viewport={{
                   once: true,
+                  margin: "-70px",
                 }}
                 transition={{
-                  duration: 0.45,
+                  duration: 0.55,
                   delay: index * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
               >
-
                 <span className="process-number">
                   {item.number}
                 </span>
 
-                <h3>
-                  {item.title}
-                </h3>
+                <h3>{item.title}</h3>
 
-                <p>
-                  {item.description}
-                </p>
-
+                <p>{item.description}</p>
               </motion.div>
             ))}
-
           </div>
         </div>
       </section>
-
 
       {/* =====================================================
           CTA
@@ -371,12 +384,11 @@ function Services() {
 
       <section className="services-cta">
         <div className="container">
-
           <motion.div
             className="cta-box"
             initial={{
               opacity: 0,
-              y: 20,
+              y: 24,
             }}
             whileInView={{
               opacity: 1,
@@ -384,32 +396,37 @@ function Services() {
             }}
             viewport={{
               once: true,
+              margin: "-80px",
             }}
             transition={{
-              duration: 0.6,
+              duration: 0.65,
+              ease: [0.22, 1, 0.36, 1],
             }}
           >
+            <div className="cta-box-content">
+              <span className="eyebrow">LET'S WORK TOGETHER</span>
 
-            <h2>
-              Have a technology problem that needs solving?
-            </h2>
+              <h2>
+                Have a technology problem that needs solving?
+              </h2>
 
-            <p>
-              Tell me what you're trying to achieve and we can
-              explore a practical technology solution for your
-              business.
-            </p>
+              <p>
+                Tell me what you're trying to achieve and we can
+                explore a practical technology solution for your
+                business.
+              </p>
+            </div>
 
-            <Link
-              to="/contact"
-              className="btn btn-primary"
-            >
-              Let's Discuss Your Needs
-              <ArrowRight size={17} />
-            </Link>
-
+            <div className="cta-box-action">
+              <Link
+                to="/contact"
+                className="btn btn-primary"
+              >
+                Let's Discuss Your Needs
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
           </motion.div>
-
         </div>
       </section>
     </>

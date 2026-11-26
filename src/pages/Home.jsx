@@ -12,6 +12,11 @@ import {
   Server,
   Settings,
   Wrench,
+  MessageCircle,
+  Search,
+  Rocket,
+  LifeBuoy,
+  TrendingUp,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -56,7 +61,41 @@ const strengths = [
   "Systems and process improvement",
 ];
 
+const workflowSteps = [
+  {
+    icon: Search,
+    number: "01",
+    title: "Understand",
+    text: "Identify the business challenge, current systems and the outcome you need.",
+  },
+  {
+    icon: Rocket,
+    number: "02",
+    title: "Implement",
+    text: "Set up the right technology, configure systems and put practical solutions in place.",
+  },
+  {
+    icon: LifeBuoy,
+    number: "03",
+    title: "Support",
+    text: "Keep your systems running with troubleshooting, maintenance and responsive IT support.",
+  },
+  {
+    icon: TrendingUp,
+    number: "04",
+    title: "Improve",
+    text: "Review what's working and identify opportunities to improve efficiency and business operations.",
+  },
+];
+
 function Home() {
+  const whatsappMessage = encodeURIComponent(
+    "Hello Brian, I visited your website and would like help with an IT service."
+  );
+
+  const whatsappUrl =
+    `https://wa.me/254711437854?text=${whatsappMessage}`;
+
   return (
     <>
       <Helmet>
@@ -173,9 +212,9 @@ function Home() {
                 }}
               >
                 I help businesses implement, support and improve
-                the technology they rely on — from POS and inventory
-                systems to IT helpdesk platforms, networking,
-                integrations and custom business software.
+                the technology they depend on — from POS and
+                inventory systems to networking, IT helpdesk
+                platforms, integrations and custom software.
               </motion.p>
 
               <motion.div
@@ -428,6 +467,133 @@ function Home() {
       </section>
 
       {/* =====================================================
+          HOW I WORK
+      ===================================================== */}
+
+      <section className="home-workflow">
+        <div className="container">
+
+          <Reveal>
+            <div className="section-heading home-section-heading home-workflow-heading">
+
+              <span className="eyebrow">
+                HOW I WORK
+              </span>
+
+              <h2>
+                From technology problems to practical solutions.
+              </h2>
+
+              <p>
+                Good IT is not just about fixing what's broken. It's
+                about understanding the business, implementing the
+                right solution and making sure the technology continues
+                to support your operations.
+              </p>
+
+            </div>
+          </Reveal>
+
+          <div className="home-workflow-grid">
+
+            {workflowSteps.map((step, index) => {
+              const Icon = step.icon;
+
+              return (
+                <motion.div
+                  className="home-workflow-card"
+                  key={step.number}
+                  initial={{
+                    opacity: 0,
+                    y: 25,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  viewport={{
+                    once: true,
+                    amount: 0.2,
+                  }}
+                  transition={{
+                    duration: 0.55,
+                    delay: index * 0.09,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{
+                    y: -6,
+                  }}
+                >
+
+                  <div className="workflow-card-top">
+
+                    <motion.div
+                      className="workflow-icon"
+                      whileHover={{
+                        scale: 1.08,
+                        rotate: 2,
+                      }}
+                      transition={{
+                        duration: 0.25,
+                      }}
+                    >
+                      <Icon size={21} />
+                    </motion.div>
+
+                    <span className="workflow-number">
+                      {step.number}
+                    </span>
+
+                  </div>
+
+                  <h3>
+                    {step.title}
+                  </h3>
+
+                  <p>
+                    {step.text}
+                  </p>
+
+                  {index < workflowSteps.length - 1 && (
+                    <div
+                      className="workflow-connector"
+                      aria-hidden="true"
+                    >
+                      <ArrowRight size={16} />
+                    </div>
+                  )}
+
+                </motion.div>
+              );
+            })}
+
+          </div>
+
+          <Reveal
+            direction="up"
+            delay={0.15}
+          >
+            <div className="home-workflow-action">
+
+              <span>
+                Need help with an existing system or planning something new?
+              </span>
+
+              <Link
+                to="/contact"
+                className="text-link"
+              >
+                Let's discuss it
+                <ArrowRight size={15} />
+              </Link>
+
+            </div>
+          </Reveal>
+
+        </div>
+      </section>
+
+      {/* =====================================================
           FEATURED SOLUTION
       ===================================================== */}
 
@@ -444,13 +610,14 @@ function Home() {
                 </span>
 
                 <h2>
-                  Jaza IT Helpdesk & Ticketing System
+                  A practical IT helpdesk built for multi-branch support.
                 </h2>
 
                 <p>
-                  A centralized IT support platform built to help
-                  a multi-branch business report, assign, track and
-                  resolve technology issues efficiently.
+                  The Jaza IT Helpdesk & Ticketing System demonstrates
+                  how technology can turn scattered IT requests into a
+                  structured support workflow — from issue reporting
+                  through assignment, tracking and resolution.
                 </p>
 
                 <div className="solution-checks">
@@ -824,22 +991,42 @@ function Home() {
 
             </div>
 
-            <motion.div
-              whileHover={{
-                scale: 1.03,
-              }}
-              whileTap={{
-                scale: 0.98,
-              }}
-            >
-              <Link
-                to="/contact"
-                className="btn btn-primary"
+            <div className="home-cta-actions">
+
+              <motion.div
+                whileHover={{
+                  scale: 1.03,
+                }}
+                whileTap={{
+                  scale: 0.98,
+                }}
               >
-                Request an IT Service
-                <ArrowRight size={17} />
-              </Link>
-            </motion.div>
+                <Link
+                  to="/contact"
+                  className="btn btn-primary"
+                >
+                  Request an IT Service
+                  <ArrowRight size={17} />
+                </Link>
+              </motion.div>
+
+              <motion.a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-light"
+                whileHover={{
+                  scale: 1.03,
+                }}
+                whileTap={{
+                  scale: 0.98,
+                }}
+              >
+                <MessageCircle size={17} />
+                WhatsApp Brian
+              </motion.a>
+
+            </div>
 
           </motion.div>
 

@@ -1,0 +1,25 @@
+# Dependencies and local tooling
+node_modules
+.git
+.vercel
+
+# Environment files and database certificates
+.env
+.env.*
+*.pem
+
+# Local development server and backups
+server-local.js
+server-local-backup.js
+ai-backup.js
+test-db.js
+setup-db.js
+
+# Local database setup utilities
+scripts/
+
+# Database schema (already applied to the hosted database)
+schema.sql
+
+# Build output
+dist

@@ -14,62 +14,62 @@ import { Link } from "react-router-dom";
 import brianProfile from "../assets/brian-profile.jpg";
 import Reveal from "../components/Reveal";
 
+const capabilities = [
+  {
+    icon: Server,
+    title: "Business Systems",
+    text: "POS, inventory and operational technology.",
+  },
+  {
+    icon: Headphones,
+    title: "IT Support",
+    text: "Practical troubleshooting and technical support.",
+  },
+  {
+    icon: Network,
+    title: "Infrastructure",
+    text: "Networking, connectivity and system environments.",
+  },
+  {
+    icon: Code2,
+    title: "Custom Solutions",
+    text: "Software, integrations and workflow systems.",
+  },
+];
+
+const approach = [
+  {
+    number: "01",
+    title: "Understand",
+    text: "I first understand the business problem, users and operational requirements.",
+  },
+  {
+    number: "02",
+    title: "Plan",
+    text: "I identify a practical technology approach that fits the business environment.",
+  },
+  {
+    number: "03",
+    title: "Implement",
+    text: "The solution is configured, built or deployed with usability and reliability in mind.",
+  },
+  {
+    number: "04",
+    title: "Support",
+    text: "I provide ongoing technical support and improvements as business needs evolve.",
+  },
+];
+
+const experienceItems = [
+  "POS systems & support",
+  "Network & connectivity",
+  "Business applications",
+  "IT troubleshooting",
+  "System implementation",
+  "Process improvement",
+];
+
 function About() {
-  const capabilities = [
-    {
-      icon: Server,
-      title: "Business Systems",
-      text: "POS, inventory and operational technology.",
-    },
-    {
-      icon: Headphones,
-      title: "IT Support",
-      text: "Practical troubleshooting and technical support.",
-    },
-    {
-      icon: Network,
-      title: "Infrastructure",
-      text: "Networking, connectivity and system environments.",
-    },
-    {
-      icon: Code2,
-      title: "Custom Solutions",
-      text: "Software, integrations and workflow systems.",
-    },
-  ];
-
-  const approach = [
-    {
-      number: "01",
-      title: "Understand",
-      text: "I first understand the business problem, users and operational requirements.",
-    },
-    {
-      number: "02",
-      title: "Plan",
-      text: "I identify a practical technology approach that fits the business environment.",
-    },
-    {
-      number: "03",
-      title: "Implement",
-      text: "The solution is configured, built or deployed with usability and reliability in mind.",
-    },
-    {
-      number: "04",
-      title: "Support",
-      text: "I provide ongoing technical support and improvements as business needs evolve.",
-    },
-  ];
-
-  const experienceItems = [
-    "POS systems & support",
-    "Network & connectivity",
-    "Business applications",
-    "IT troubleshooting",
-    "System implementation",
-    "Process improvement",
-  ];
-
   return (
     <>
       <Helmet>
@@ -77,12 +77,42 @@ function About() {
           About Brian Mumo | IT Solutions & Systems Support
         </title>
 
+        <link
+          rel="canonical"
+          href="https://brian-it-solutions.vercel.app/about"
+        />
+
         <meta
           name="description"
           content="Learn about Brian Mumo and his practical, business-focused approach to IT solutions, systems support, POS, networking, helpdesk platforms and custom software."
         />
+
+        <meta
+          name="keywords"
+          content="Brian Mumo, IT support Kenya, IT solutions Kenya, POS support Kenya, business systems, networking, IT helpdesk, custom software"
+        />
+
+        <meta
+          property="og:title"
+          content="About Brian Mumo | IT Solutions & Systems Support"
+        />
+
+        <meta
+          property="og:description"
+          content="Meet Brian Mumo and learn about his practical approach to IT support, business systems, POS, networking, helpdesk platforms and custom technology solutions."
+        />
+
+        <meta property="og:type" content="profile" />
+
+        <meta
+          property="og:url"
+          content="https://brian-it-solutions.vercel.app/about"
+        />
       </Helmet>
 
+      {/* =====================================================
+          HERO
+      ===================================================== */}
 
       <section className="about-hero">
         <div className="container">
@@ -102,19 +132,44 @@ function About() {
                   ABOUT BRIAN MUMO
                 </motion.span>
 
-                <h1>
+                <motion.h1
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.15,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
                   Technology should
                   <span> make business easier.</span>
-                </h1>
+                </motion.h1>
 
-                <p>
+                <motion.p
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.23,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
                   I help businesses implement, support and improve
                   the technology they rely on every day — combining
                   practical IT support with systems thinking and
                   business-focused solutions.
-                </p>
+                </motion.p>
 
-                <div className="about-hero-actions">
+                <motion.div
+                  className="about-hero-actions"
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.3,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
                   <motion.div
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
@@ -124,7 +179,10 @@ function About() {
                       className="btn btn-primary"
                     >
                       Work With Me
-                      <ArrowRight size={17} />
+                      <ArrowRight
+                        size={17}
+                        aria-hidden="true"
+                      />
                     </Link>
                   </motion.div>
 
@@ -139,24 +197,32 @@ function About() {
                       Explore Services
                     </Link>
                   </motion.div>
-                </div>
+                </motion.div>
 
-                <div className="about-hero-trust">
+                <motion.div
+                  className="about-hero-trust"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: 0.42,
+                  }}
+                >
                   <span>
-                    <CheckCircle2 size={15} />
+                    <CheckCircle2 size={15} aria-hidden="true" />
                     Business-focused
                   </span>
 
                   <span>
-                    <CheckCircle2 size={15} />
+                    <CheckCircle2 size={15} aria-hidden="true" />
                     Practical solutions
                   </span>
 
                   <span>
-                    <CheckCircle2 size={15} />
+                    <CheckCircle2 size={15} aria-hidden="true" />
                     Ongoing support
                   </span>
-                </div>
+                </motion.div>
               </div>
             </Reveal>
 
@@ -174,12 +240,16 @@ function About() {
                   y: 0,
                 }}
                 transition={{
-                  duration: 0.7,
+                  duration: 0.75,
                   delay: 0.15,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 whileHover={{
                   y: -7,
+                  transition: {
+                    duration: 0.35,
+                    ease: [0.22, 1, 0.36, 1],
+                  },
                 }}
               >
                 <div className="about-profile-image-wrap">
@@ -187,10 +257,10 @@ function About() {
                     src={brianProfile}
                     alt="Brian Mumo"
                     className="about-profile-image"
-                    initial={{ scale: 1.04 }}
+                    initial={{ scale: 1.05 }}
                     animate={{ scale: 1 }}
                     transition={{
-                      duration: 1,
+                      duration: 1.1,
                       delay: 0.2,
                       ease: [0.22, 1, 0.36, 1],
                     }}
@@ -207,8 +277,9 @@ function About() {
                       y: 0,
                     }}
                     transition={{
-                      duration: 0.4,
+                      duration: 0.45,
                       delay: 0.7,
+                      ease: [0.22, 1, 0.36, 1],
                     }}
                   >
                     <span />
@@ -240,9 +311,7 @@ function About() {
                       transition={{ duration: 0.2 }}
                     >
                       <span>Focus</span>
-                      <strong>
-                        Business Technology
-                      </strong>
+                      <strong>Business Technology</strong>
                     </motion.div>
 
                     <motion.div
@@ -250,9 +319,7 @@ function About() {
                       transition={{ duration: 0.2 }}
                     >
                       <span>Specialization</span>
-                      <strong>
-                        IT & Systems Support
-                      </strong>
+                      <strong>IT & Systems Support</strong>
                     </motion.div>
 
                     <motion.div
@@ -260,9 +327,7 @@ function About() {
                       transition={{ duration: 0.2 }}
                     >
                       <span>Approach</span>
-                      <strong>
-                        Practical & Business-Focused
-                      </strong>
+                      <strong>Practical & Business-Focused</strong>
                     </motion.div>
                   </div>
                 </div>
@@ -272,14 +337,16 @@ function About() {
         </div>
       </section>
 
+      {/* =====================================================
+          WHO I AM
+      ===================================================== */}
+
       <section className="about-intro">
         <div className="container">
           <div className="about-intro-grid">
             <Reveal direction="left">
               <div className="about-intro-heading">
-                <span className="eyebrow">
-                  WHO I AM
-                </span>
+                <span className="eyebrow">WHO I AM</span>
 
                 <h2>
                   Bridging technology
@@ -311,10 +378,12 @@ function About() {
 
                 <motion.div
                   className="about-highlight"
-                  whileHover={{ y: -3 }}
-                  transition={{
-                    duration: 0.3,
-                    ease: [0.22, 1, 0.36, 1],
+                  whileHover={{
+                    y: -3,
+                    transition: {
+                      duration: 0.3,
+                      ease: [0.22, 1, 0.36, 1],
+                    },
                   }}
                 >
                   <motion.div
@@ -325,7 +394,7 @@ function About() {
                     }}
                     transition={{ duration: 0.25 }}
                   >
-                    <Workflow size={21} />
+                    <Workflow size={21} aria-hidden="true" />
                   </motion.div>
 
                   <div>
@@ -345,13 +414,15 @@ function About() {
         </div>
       </section>
 
+      {/* =====================================================
+          CAPABILITIES
+      ===================================================== */}
+
       <section className="about-capabilities">
         <div className="container">
           <Reveal>
             <div className="section-heading about-section-heading">
-              <span className="eyebrow">
-                CAPABILITIES
-              </span>
+              <span className="eyebrow">CAPABILITIES</span>
 
               <h2>
                 Where I can help your business.
@@ -366,7 +437,7 @@ function About() {
           </Reveal>
 
           <div className="about-capability-grid">
-          {capabilities.map((item, index) => {
+            {capabilities.map((item, index) => {
               const Icon = item.icon;
 
               return (
@@ -407,7 +478,7 @@ function About() {
                       duration: 0.25,
                     }}
                   >
-                    <Icon size={21} />
+                    <Icon size={21} aria-hidden="true" />
                   </motion.div>
 
                   <span className="about-capability-number">
@@ -441,16 +512,14 @@ function About() {
 
       {/* =====================================================
           EXPERIENCE
-          ===================================================== */}
+      ===================================================== */}
 
       <section className="about-experience">
         <div className="container">
           <div className="about-experience-grid">
             <Reveal direction="left">
               <div>
-                <span className="eyebrow">
-                  EXPERIENCE
-                </span>
+                <span className="eyebrow">EXPERIENCE</span>
 
                 <h2>
                   Practical experience
@@ -480,7 +549,10 @@ function About() {
                     className="text-link"
                   >
                     See my services
-                    <ArrowRight size={15} />
+                    <ArrowRight
+                      size={15}
+                      aria-hidden="true"
+                    />
                   </Link>
                 </motion.div>
               </div>
@@ -489,10 +561,12 @@ function About() {
             <Reveal direction="right" delay={0.1}>
               <motion.div
                 className="about-experience-panel"
-                whileHover={{ y: -5 }}
-                transition={{
-                  duration: 0.3,
-                  ease: [0.22, 1, 0.36, 1],
+                whileHover={{
+                  y: -5,
+                  transition: {
+                    duration: 0.3,
+                    ease: [0.22, 1, 0.36, 1],
+                  },
                 }}
               >
                 <div className="about-experience-panel-top">
@@ -506,17 +580,16 @@ function About() {
                       duration: 0.25,
                     }}
                   >
-                    <Settings2 size={20} />
+                    <Settings2
+                      size={20}
+                      aria-hidden="true"
+                    />
                   </motion.div>
 
                   <div>
-                    <span>
-                      BUSINESS TECHNOLOGY
-                    </span>
+                    <span>BUSINESS TECHNOLOGY</span>
 
-                    <strong>
-                      Systems & Support
-                    </strong>
+                    <strong>Systems & Support</strong>
                   </div>
                 </div>
 
@@ -545,7 +618,11 @@ function About() {
                         x: 5,
                       }}
                     >
-                      <CheckCircle2 size={17} />
+                      <CheckCircle2
+                        size={17}
+                        aria-hidden="true"
+                      />
+
                       <span>{item}</span>
                     </motion.div>
                   ))}
@@ -569,15 +646,13 @@ function About() {
 
       {/* =====================================================
           APPROACH
-          ===================================================== */}
+      ===================================================== */}
 
       <section className="about-approach">
         <div className="container">
           <Reveal>
             <div className="section-heading about-section-heading">
-              <span className="eyebrow">
-                MY APPROACH
-              </span>
+              <span className="eyebrow">MY APPROACH</span>
 
               <h2>
                 A simple process built around
@@ -661,7 +736,7 @@ function About() {
 
       {/* =====================================================
           CTA
-          ===================================================== */}
+      ===================================================== */}
 
       <section className="about-cta">
         <div className="container">
@@ -717,7 +792,10 @@ function About() {
                 className="btn btn-primary"
               >
                 Start a Conversation
-                <ArrowRight size={17} />
+                <ArrowRight
+                  size={17}
+                  aria-hidden="true"
+                />
               </Link>
             </motion.div>
           </motion.div>
