@@ -31,6 +31,7 @@ import AdminEnquiries from "./admin/AdminEnquiries";
 import AdminCustomers from "./admin/AdminCustomers";
 import AdminServices from "./admin/AdminServices";
 import AdminUsers from "./admin/AdminUsers";
+import AdminInvoices from "./admin/AdminInvoices";
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -119,6 +120,11 @@ function AdminRoutes() {
       path="users"
       element={<AdminUsers />}
     />
+
+        <Route
+        path="invoices"
+        element={<AdminInvoices />}
+      />
 
       <Route path="*" element={<AdminPlaceholder />} />
       </Route>
