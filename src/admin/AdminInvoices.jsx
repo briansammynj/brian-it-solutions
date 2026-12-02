@@ -26,7 +26,7 @@ import {
 import "./AdminInvoices.css";
 
 const INVOICES_API = "/api/admin/invoices";
-const DASHBOARD_API = "/api/admin/invoice-dashboard";
+const DASHBOARD_API = `${INVOICES_API}?view=dashboard`;
 const PAYMENTS_API = "/api/admin/invoice-payments";
 const CUSTOMERS_API = "/api/admin/customers";
 
