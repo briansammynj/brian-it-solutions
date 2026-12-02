@@ -1,4 +1,4 @@
-import pool from "../../db.js";
+﻿import pool from "../../db.js";
 import { requireAdmin } from "../../lib/adminAuth.js";
 
 function validId(value) {
@@ -191,30 +191,6 @@ export default async function handler(req, res) {
           ) p ON p.invoice_id = i.id`
         );
 
-        const [recentInvoices] = await pool.execute(
-          `SELECT
-            i.id,
-            i.invoice_number,
-            i.customer_name,
-            i.invoice_date,
-            i.due_date,
-            i.total_amount,
-            i.status,
-            COALESCE(p.amount_paid, 0.00) AS amount_paid,
-            GREATEST(
-              i.total_amount - COALESCE(p.amount_paid, 0),
-              0
-            ) AS outstanding_balance
-          FROM invoices i
-          LEFT JOIN (
-            SELECT invoice_id, SUM(amount) AS amount_paid
-            FROM invoice_payments
-            GROUP BY invoice_id
-          ) p ON p.invoice_id = i.id
-          ORDER BY i.created_at DESC
-          LIMIT 10`
-        );
-
         const [monthlyRevenue] = await pool.execute(
           `SELECT
             DATE_FORMAT(payment_date, '%Y-%m') AS month,
@@ -230,7 +206,6 @@ export default async function handler(req, res) {
         return res.status(200).json({
           success: true,
           statistics: statistics[0],
-          recent_invoices: recentInvoices,
           monthly_revenue: monthlyRevenue
         });
       }

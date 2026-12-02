@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+﻿import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Search,
   RefreshCw,
@@ -19,7 +19,6 @@ import {
   MessageCircle,
   LoaderCircle,
   Send,
-  Receipt,
   Trash2,
 } from "lucide-react";
 
@@ -49,11 +48,11 @@ function formatMoney(value) {
 }
 
 function formatDate(value) {
-  if (!value) return "—";
+  if (!value) return "â€”";
 
   const date = new Date(value);
 
-  if (Number.isNaN(date.getTime())) return "—";
+  if (Number.isNaN(date.getTime())) return "â€”";
 
   return date.toLocaleDateString("en-KE", {
     day: "numeric",
@@ -110,7 +109,6 @@ function AdminInvoices() {
   const [invoices, setInvoices] = useState([]);
   const [customers, setCustomers] = useState([]);
   const [statistics, setStatistics] = useState({});
-  const [recentInvoices, setRecentInvoices] = useState([]);
 
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -190,7 +188,6 @@ function AdminInvoices() {
     }
 
     setStatistics(data.statistics || {});
-    setRecentInvoices(data.recent_invoices || []);
   }, []);
 
   const fetchCustomers = useCallback(async () => {
@@ -669,46 +666,7 @@ function AdminInvoices() {
         })}
       </div>
 
-      {/* RECENT INVOICES */}
 
-      <div className="invoices-content-card invoices-recent-card">
-        <div className="invoices-table-heading">
-          <div>
-            <h2>Recent Invoices</h2>
-            <p>Your latest invoice activity.</p>
-          </div>
-        </div>
-
-        {recentInvoices.length === 0 ? (
-          <div className="invoices-empty-small">
-            No invoices have been created yet.
-          </div>
-        ) : (
-          <div className="invoices-recent-list">
-            {recentInvoices.slice(0, 5).map((invoice) => (
-              <button
-                className="invoices-recent-item"
-                key={invoice.id}
-                onClick={() => viewInvoice(invoice.id)}
-              >
-                <div className="invoices-recent-icon">
-                  <Receipt size={19} />
-                </div>
-
-                <div className="invoices-recent-info">
-                  <strong>{invoice.invoice_number}</strong>
-                  <span>{invoice.customer_name}</span>
-                </div>
-
-                <div className="invoices-recent-amount">
-                  <strong>{formatMoney(invoice.total_amount)}</strong>
-                  <span>{paymentStatusLabel(getPaymentStatus(invoice))}</span>
-                </div>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
 
       {/* INVOICE DIRECTORY */}
 
@@ -886,7 +844,7 @@ function AdminInvoices() {
                       {customers.map((customer) => (
                         <option key={customer.id} value={customer.id}>
                           {customer.name}
-                          {customer.company ? ` — ${customer.company}` : ""}
+                          {customer.company ? ` â€” ${customer.company}` : ""}
                         </option>
                       ))}
                     </select>
@@ -1225,7 +1183,7 @@ function AdminInvoices() {
                           <div>
                             <strong>{item.description}</strong>
                             <span>
-                              {Number(item.quantity).toFixed(2)} × {formatMoney(item.unit_price)}
+                              {Number(item.quantity).toFixed(2)} Ã— {formatMoney(item.unit_price)}
                             </span>
                           </div>
 
@@ -1291,7 +1249,7 @@ function AdminInvoices() {
                               <span>
                                 {payment.payment_method.replace("_", " ")}
                                 {payment.transaction_reference
-                                  ? ` • ${payment.transaction_reference}`
+                                  ? ` â€¢ ${payment.transaction_reference}`
                                   : ""}
                               </span>
                             </div>
@@ -1497,3 +1455,5 @@ function AdminInvoices() {
 }
 
 export default AdminInvoices;
+
+

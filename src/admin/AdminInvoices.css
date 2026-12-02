@@ -1,4 +1,4 @@
-/* ==========================================
+﻿/* ==========================================
    INVOICES PAGE
 ========================================== */
 
@@ -270,68 +270,6 @@
 }
 
 /* ==========================================
-   RECENT INVOICES
-========================================== */
-
-.invoices-recent-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.invoices-recent-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 14px 0;
-  border-bottom: 1px solid #edf1f5;
-}
-
-.invoices-recent-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.invoices-recent-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.invoices-recent-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  color: #1261a8;
-  background: #eaf3fc;
-  border-radius: 10px;
-}
-
-.invoices-recent-info h4 {
-  margin: 0 0 5px;
-  color: #263b5b;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.invoices-recent-info p {
-  margin: 0;
-  color: #8793a4;
-  font-size: 11px;
-}
-
-.invoices-recent-amount {
-  color: #172b4d;
-  font-size: 14px;
-  font-weight: 750;
-  white-space: nowrap;
-}
-
-/* ==========================================
    TOOLBAR AND SEARCH
 ========================================== */
 
@@ -543,8 +481,7 @@
 ========================================== */
 
 .invoices-loading,
-.invoices-empty,
-.invoices-empty-small {
+.invoices-empty {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -578,10 +515,6 @@
   margin: 0;
   color: #8793a4;
   font-size: 12px;
-}
-
-.invoices-empty-small {
-  padding: 25px 10px;
 }
 
 .invoices-spin {
